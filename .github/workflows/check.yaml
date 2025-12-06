@@ -1,0 +1,39 @@
+name: check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest    
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Setup Moon
+        uses: illusory0x0/setup-moonbit@v0.1.0
+        with:
+          version: stable
+      - name: moon version
+        run: |
+          moon version --all
+      - name: install module dependencies
+        run: |
+          moon update
+          moon install
+      - name: moon check
+        run: moon check --deny-warn
+      - name: moon info
+        run: |
+          moon info --target native
+          git diff --exit-code
+      - name: moon test
+        run: |
+          moon test --target native
+        env:
+          NODE_OPTIONS: "--experimental-wasm-modules --no-warnings=ExperimentalWarnings"

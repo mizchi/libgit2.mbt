@@ -1,0 +1,185 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/libgit2"
+
+// Values
+pub const GIT_SORT_NONE : Int = 0
+
+pub const GIT_SORT_REVERSE : Int = 4
+
+pub const GIT_SORT_TIME : Int = 2
+
+pub const GIT_SORT_TOPOLOGICAL : Int = 1
+
+pub const GIT_STATUS_CURRENT : Int = 0
+
+pub const GIT_STATUS_INDEX_DELETED : Int = 4
+
+pub const GIT_STATUS_INDEX_MODIFIED : Int = 2
+
+pub const GIT_STATUS_INDEX_NEW : Int = 1
+
+pub const GIT_STATUS_WT_DELETED : Int = 512
+
+pub const GIT_STATUS_WT_MODIFIED : Int = 256
+
+pub const GIT_STATUS_WT_NEW : Int = 128
+
+pub fn git_init() -> Bool
+
+pub fn git_shutdown() -> Unit
+
+pub fn is_loaded() -> Bool
+
+pub fn last_error() -> String
+
+// Errors
+
+// Types and methods
+pub struct Blob {
+  // private fields
+}
+pub fn Blob::close(Self) -> Unit
+pub fn Blob::content(Self) -> Bytes
+pub fn Blob::content_string(Self) -> String
+pub fn Blob::is_binary(Self) -> Bool
+pub fn Blob::size(Self) -> Int64
+
+pub struct BranchInfo {
+  name : String
+  branch_type : BranchType
+}
+pub fn BranchInfo::to_string(Self) -> String
+
+pub enum BranchType {
+  Local
+  Remote
+}
+
+pub struct CommitInfo {
+  id : String
+  message : String
+  summary : String
+  author_name : String
+  author_email : String
+  committer_name : String
+  committer_email : String
+  time : Int64
+}
+pub fn CommitInfo::short_id(Self) -> String
+pub fn CommitInfo::to_string(Self) -> String
+
+pub struct DiffStats {
+  files_changed : Int
+  insertions : Int
+  deletions : Int
+}
+pub fn DiffStats::to_string(Self) -> String
+
+type GitBlob
+
+type GitIndex
+
+type GitRepository
+
+type GitSignature
+
+type GitTree
+
+pub struct Index {
+  // private fields
+}
+pub fn Index::add(Self, String) -> Bool
+pub fn Index::close(Self) -> Unit
+pub fn Index::entry_count(Self) -> Int
+pub fn Index::reload(Self) -> Bool
+pub fn Index::remove(Self, String) -> Bool
+pub fn Index::write(Self) -> Bool
+pub fn Index::write_tree(Self) -> String?
+
+pub enum ObjectType {
+  Blob
+  Tree
+  Commit
+  Tag
+  Unknown
+}
+
+pub struct RemoteInfo {
+  name : String
+  url : String
+  push_url : String
+}
+pub fn RemoteInfo::to_string(Self) -> String
+
+pub struct Repository {
+  // private fields
+}
+pub fn Repository::blob(Self, String) -> Blob?
+pub fn Repository::branches(Self, Bool) -> Array[BranchInfo]
+pub fn Repository::checkout_head(Self) -> Bool
+pub fn Repository::close(Self) -> Unit
+pub fn Repository::commit(Self, String, Signature, Signature, String) -> String?
+pub fn Repository::commit_simple(Self, String) -> String?
+pub fn Repository::config_get(Self, String) -> String?
+pub fn Repository::default_signature(Self) -> Signature?
+pub fn Repository::diff_count(Self) -> Int
+pub fn Repository::diff_stats(Self) -> DiffStats?
+pub fn Repository::head_id(Self) -> String?
+pub fn Repository::head_name(Self) -> String?
+pub fn Repository::head_tree(Self) -> Tree?
+pub fn Repository::index(Self) -> Index?
+pub fn Repository::init(String) -> Self?
+pub fn Repository::log(Self, Int) -> Array[CommitInfo]
+pub fn Repository::open(String) -> Self?
+pub fn Repository::path(Self) -> String
+pub fn Repository::remote(Self, String) -> RemoteInfo?
+pub fn Repository::remote_names(Self) -> Array[String]
+pub fn Repository::remotes(Self) -> Array[RemoteInfo]
+pub fn Repository::reset(Self, String, ResetType) -> Bool
+pub fn Repository::status_count(Self) -> Int
+pub fn Repository::status_flags(Self) -> Array[StatusFlags]
+pub fn Repository::tag_count(Self) -> Int
+pub fn Repository::tags(Self) -> Array[String]
+
+pub(all) enum ResetType {
+  Soft
+  Mixed
+  Hard
+}
+
+pub struct Signature {
+  // private fields
+}
+pub fn Signature::close(Self) -> Unit
+pub fn Signature::email(Self) -> String
+pub fn Signature::name(Self) -> String
+pub fn Signature::now(String, String) -> Self?
+
+pub struct StatusFlags {
+  flags : Int
+}
+pub fn StatusFlags::is_deleted(Self) -> Bool
+pub fn StatusFlags::is_modified(Self) -> Bool
+pub fn StatusFlags::is_new(Self) -> Bool
+pub fn StatusFlags::is_staged(Self) -> Bool
+pub fn StatusFlags::new(Int) -> Self
+pub fn StatusFlags::to_string(Self) -> String
+
+pub struct Tree {
+  // private fields
+}
+pub fn Tree::close(Self) -> Unit
+pub fn Tree::entries(Self) -> Array[TreeEntry]
+pub fn Tree::entry_count(Self) -> Int
+
+pub struct TreeEntry {
+  name : String
+  id : String
+  object_type : ObjectType
+}
+pub fn TreeEntry::to_string(Self) -> String
+
+// Type aliases
+
+// Traits
+

@@ -1,6 +1,7 @@
+.mooncakes
 # MoonBit
 target/
-*.mbti
+# *.mbti
 
 # Editor
 .vscode/
