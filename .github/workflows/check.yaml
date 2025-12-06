@@ -19,6 +19,8 @@ jobs:
         uses: illusory0x0/setup-moonbit@v0.1.0
         with:
           version: stable
+      - name: libgit2
+        run: sudo apt install libgit2-dev
       - name: moon version
         run: |
           moon version --all
