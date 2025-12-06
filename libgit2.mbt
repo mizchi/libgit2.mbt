@@ -8,19 +8,19 @@ type GitRepository
 
 ///|
 #external
-type GitReference
+priv type GitReference
 
 ///|
 #external
-type GitRevwalk
+priv type GitRevwalk
 
 ///|
 #external
-type GitCommit
+priv type GitCommit
 
 ///|
 #external
-type GitOidHolder
+priv type GitOidHolder
 
 // ===== UTF-8エンコーディングヘルパー =====
 // Using @encoding from moonbitlang/x/encoding
@@ -170,7 +170,7 @@ extern "C" fn git2_is_loaded() -> Int = "git2_is_loaded"
 
 ///|
 #external
-type GitBranchIterator
+priv type GitBranchIterator
 
 ///|
 #borrow(repo)
@@ -203,11 +203,11 @@ extern "C" fn git2_branch_type(iter : GitBranchIterator) -> Int = "git2_branch_t
 
 ///|
 #external
-type GitDiff
+priv type GitDiff
 
 ///|
 #external
-type GitDiffStats
+priv type GitDiffStats
 
 ///|
 #borrow(repo)
@@ -253,7 +253,7 @@ extern "C" fn git2_diff_stats_deletions(stats : GitDiffStats) -> Int = "git2_dif
 
 ///|
 #external
-type GitStatusIterator
+priv type GitStatusIterator
 
 ///|
 #borrow(repo)
@@ -417,7 +417,7 @@ pub fn CommitInfo::short_id(self : CommitInfo) -> String {
   let buf = StringBuilder::new()
   let len = if self.id.length() < 7 { self.id.length() } else { 7 }
   for i = 0; i < len; i = i + 1 {
-    buf.write_char(self.id[i].unsafe_to_char())
+    buf.write_char(self.id.code_unit_at(i).to_int().unsafe_to_char())
   }
   buf.to_string()
 }
@@ -752,7 +752,7 @@ fn get_tree_from_commit(commit : GitCommit) -> Tree? {
 
 ///|
 #external
-type GitTagList
+priv type GitTagList
 
 ///|
 #borrow(repo)
@@ -805,11 +805,11 @@ pub fn Repository::tag_count(self : Repository) -> Int {
 
 ///|
 #external
-type GitRemoteList
+priv type GitRemoteList
 
 ///|
 #external
-type GitRemote
+priv type GitRemote
 
 ///|
 #borrow(repo)
@@ -1356,7 +1356,7 @@ pub fn Repository::checkout_head(self : Repository) -> Bool {
 
 ///|
 /// リセットタイプ
-pub enum ResetType {
+pub(all) enum ResetType {
   Soft // HEAD のみ移動
   Mixed // HEAD とインデックスを更新（デフォルト）
   Hard // HEAD、インデックス、ワーキングツリーを更新

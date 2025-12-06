@@ -3,7 +3,7 @@
   "is-main": true,
   "import": [
     {
-      "path": "username/libgit2/lib",
+      "path": "mizchi/libgit2",
       "alias": "git"
     }
   ]
