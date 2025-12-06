@@ -10,9 +10,6 @@ test "git2_init_shutdown" {
 
 ///|
 test "repository_open" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       assert_true(repo.path().length() > 0)
@@ -25,9 +22,6 @@ test "repository_open" {
 
 ///|
 test "repository_head" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // HEAD exists
@@ -44,9 +38,6 @@ test "repository_head" {
 
 ///|
 test "repository_head_id" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.head_id() {
@@ -64,9 +55,6 @@ test "repository_head_id" {
 
 ///|
 test "repository_log" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let commits = repo.log(5)
@@ -87,9 +75,6 @@ test "repository_log" {
 
 ///|
 test "repository_branches" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let branches = repo.branches(false) // local only
@@ -106,9 +91,6 @@ test "repository_branches" {
 
 ///|
 test "repository_status_count" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // status_count should return a non-negative number
@@ -123,9 +105,6 @@ test "repository_status_count" {
 
 ///|
 test "repository_diff_count" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // diff_count should return a non-negative number
@@ -140,9 +119,6 @@ test "repository_diff_count" {
 
 ///|
 test "repository_diff_stats" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.diff_stats() {
@@ -163,9 +139,6 @@ test "repository_diff_stats" {
 
 ///|
 test "commit_info_fields" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let commits = repo.log(1)
@@ -190,9 +163,6 @@ test "commit_info_fields" {
 
 ///|
 test "branch_info_to_string" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let branches = repo.branches(false)
@@ -212,9 +182,6 @@ test "branch_info_to_string" {
 
 ///|
 test "diff_stats_to_string" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.diff_stats() {
@@ -236,9 +203,6 @@ test "diff_stats_to_string" {
 
 ///|
 test "repository_tags" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // tags() should return an array (may be empty)
@@ -255,9 +219,6 @@ test "repository_tags" {
 
 ///|
 test "repository_remote_names" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // remote_names() should return an array (may be empty)
@@ -272,9 +233,6 @@ test "repository_remote_names" {
 
 ///|
 test "repository_remotes" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // remotes() should return RemoteInfo array
@@ -294,9 +252,9 @@ test "repository_remotes" {
 
 ///|
 test "repository_config_get" {
-  if not(@libgit2.git_init()) {
-    return // Skip if library not available
-  }
+  // if not(@libgit2.git_init()) {
+  //   return // Skip if library not available
+  // }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // user.name and user.email are commonly set
