@@ -1,0 +1,7 @@
+{
+  "supported-targets": ["native"],
+  "native-stub": ["stub.c"],
+  "import": [
+    "moonbitlang/x/encoding"
+  ]
+}

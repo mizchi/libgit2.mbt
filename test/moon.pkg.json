@@ -1,0 +1,10 @@
+{
+  "supported-targets": ["native"],
+  "is-main": false,
+  "import": [
+    {
+      "path": "username/libgit2/lib",
+      "alias": "libgit2"
+    }
+  ]
+}
