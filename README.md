@@ -40,7 +40,7 @@ Add to your `moon.mod.json`:
 ```json
 {
   "deps": {
-    "mizchi/libgit2": "0.1.0"
+    "mizchi/libgit2": "0.1.1"
   }
 }
 ```
