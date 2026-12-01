@@ -103,10 +103,10 @@ fn run_test(name : String, test_fn : () -> Bool) -> Bool {
 
 ///|
 fn test_git2_init_shutdown() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
-  if not(@git.is_loaded()) {
+  if !@git.is_loaded() {
     return false
   }
   @git.git_shutdown()
@@ -115,7 +115,7 @@ fn test_git2_init_shutdown() -> Bool {
 
 ///|
 fn test_repository_open() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -132,7 +132,7 @@ fn test_repository_open() -> Bool {
 
 ///|
 fn test_repository_head() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -152,7 +152,7 @@ fn test_repository_head() -> Bool {
 
 ///|
 fn test_repository_head_id() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -172,7 +172,7 @@ fn test_repository_head_id() -> Bool {
 
 ///|
 fn test_repository_log() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -193,7 +193,7 @@ fn test_repository_log() -> Bool {
 
 ///|
 fn test_repository_branches() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -211,7 +211,7 @@ fn test_repository_branches() -> Bool {
 
 ///|
 fn test_blob_api() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -253,7 +253,7 @@ fn test_blob_api() -> Bool {
 
 ///|
 fn test_index_api() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -278,7 +278,7 @@ fn test_index_api() -> Bool {
 
 ///|
 fn test_signature_now() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Signature::now("Test User", "test@example.com") {
@@ -295,7 +295,7 @@ fn test_signature_now() -> Bool {
 
 ///|
 fn test_default_signature() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let result = match @git.Repository::open(".") {
@@ -319,7 +319,7 @@ fn test_default_signature() -> Bool {
 
 ///|
 fn test_repository_init() -> Bool {
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     return false
   }
   let test_path = "tmp/test_repo_init"

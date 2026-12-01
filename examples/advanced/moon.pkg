@@ -1,0 +1,7 @@
+supported_targets = "native"
+
+import {
+  "mizchi/libgit2" @git,
+}
+
+pkgtype(kind: "executable")

@@ -23,25 +23,24 @@ priv type GitCommit
 priv type GitOidHolder
 
 // ===== UTF-8エンコーディングヘルパー =====
-// Using @encoding from moonbitlang/x/encoding
 
 ///|
 fn to_c_string(s : String) -> Bytes {
-  @encoding.encode(UTF8, s)
+  @utf8.encode(s)
 }
 
 ///|
 fn from_c_bytes(bytes : Bytes) -> String {
-  @encoding.decoder(UTF8).decode_lossy(bytes[:])
+  @utf8.decode_lossy(bytes[:])
 }
 
 // ===== Low-level extern declarations =====
 
 ///|
-extern "C" fn git2_init() -> Int = "git2_init"
+extern "C" fn git2_init() -> Int32 = "git2_init"
 
 ///|
-extern "C" fn git2_shutdown() -> Int = "git2_shutdown"
+extern "C" fn git2_shutdown() -> Int32 = "git2_shutdown"
 
 ///|
 #borrow(path)
@@ -53,7 +52,7 @@ extern "C" fn git2_repository_free(repo : GitRepository) -> Unit = "git2_reposit
 
 ///|
 #borrow(repo)
-extern "C" fn git2_repository_is_null(repo : GitRepository) -> Int = "git2_repository_is_null"
+extern "C" fn git2_repository_is_null(repo : GitRepository) -> Int32 = "git2_repository_is_null"
 
 ///|
 #borrow(repo)
@@ -69,7 +68,7 @@ extern "C" fn git2_reference_free(reference : GitReference) -> Unit = "git2_refe
 
 ///|
 #borrow(reference)
-extern "C" fn git2_reference_is_null(reference : GitReference) -> Int = "git2_reference_is_null"
+extern "C" fn git2_reference_is_null(reference : GitReference) -> Int32 = "git2_reference_is_null"
 
 ///|
 #borrow(reference)
@@ -89,15 +88,18 @@ extern "C" fn git2_revwalk_free(walk : GitRevwalk) -> Unit = "git2_revwalk_free"
 
 ///|
 #borrow(walk)
-extern "C" fn git2_revwalk_is_null(walk : GitRevwalk) -> Int = "git2_revwalk_is_null"
+extern "C" fn git2_revwalk_is_null(walk : GitRevwalk) -> Int32 = "git2_revwalk_is_null"
 
 ///|
 #borrow(walk)
-extern "C" fn git2_revwalk_push_head(walk : GitRevwalk) -> Int = "git2_revwalk_push_head"
+extern "C" fn git2_revwalk_push_head(walk : GitRevwalk) -> Int32 = "git2_revwalk_push_head"
 
 ///|
 #borrow(walk)
-extern "C" fn git2_revwalk_sorting(walk : GitRevwalk, sort_mode : Int) -> Int = "git2_revwalk_sorting"
+extern "C" fn git2_revwalk_sorting(
+  walk : GitRevwalk,
+  sort_mode : Int32,
+) -> Int32 = "git2_revwalk_sorting"
 
 ///|
 extern "C" fn git2_oid_holder_new() -> GitOidHolder = "git2_oid_holder_new"
@@ -111,7 +113,7 @@ extern "C" fn git2_oid_holder_free(holder : GitOidHolder) -> Unit = "git2_oid_ho
 extern "C" fn git2_revwalk_next(
   walk : GitRevwalk,
   holder : GitOidHolder,
-) -> Int = "git2_revwalk_next"
+) -> Int32 = "git2_revwalk_next"
 
 ///|
 #borrow(repo, holder)
@@ -126,7 +128,7 @@ extern "C" fn git2_commit_free(commit : GitCommit) -> Unit = "git2_commit_free"
 
 ///|
 #borrow(commit)
-extern "C" fn git2_commit_is_null(commit : GitCommit) -> Int = "git2_commit_is_null"
+extern "C" fn git2_commit_is_null(commit : GitCommit) -> Int32 = "git2_commit_is_null"
 
 ///|
 #borrow(commit)
@@ -164,7 +166,7 @@ extern "C" fn git2_commit_message(commit : GitCommit) -> Bytes = "git2_commit_me
 extern "C" fn git2_error_last_message() -> Bytes = "git2_error_last_message"
 
 ///|
-extern "C" fn git2_is_loaded() -> Int = "git2_is_loaded"
+extern "C" fn git2_is_loaded() -> Int32 = "git2_is_loaded"
 
 // ===== Branch iterator =====
 
@@ -176,7 +178,7 @@ priv type GitBranchIterator
 #borrow(repo)
 extern "C" fn git2_branch_iterator_new(
   repo : GitRepository,
-  flags : Int,
+  flags : Int32,
 ) -> GitBranchIterator = "git2_branch_iterator_new"
 
 ///|
@@ -185,11 +187,11 @@ extern "C" fn git2_branch_iterator_free(iter : GitBranchIterator) -> Unit = "git
 
 ///|
 #borrow(iter)
-extern "C" fn git2_branch_iterator_is_null(iter : GitBranchIterator) -> Int = "git2_branch_iterator_is_null"
+extern "C" fn git2_branch_iterator_is_null(iter : GitBranchIterator) -> Int32 = "git2_branch_iterator_is_null"
 
 ///|
 #borrow(iter)
-extern "C" fn git2_branch_next(iter : GitBranchIterator) -> Int = "git2_branch_next"
+extern "C" fn git2_branch_next(iter : GitBranchIterator) -> Int32 = "git2_branch_next"
 
 ///|
 #borrow(iter)
@@ -197,7 +199,7 @@ extern "C" fn git2_branch_name(iter : GitBranchIterator) -> Bytes = "git2_branch
 
 ///|
 #borrow(iter)
-extern "C" fn git2_branch_type(iter : GitBranchIterator) -> Int = "git2_branch_type"
+extern "C" fn git2_branch_type(iter : GitBranchIterator) -> Int32 = "git2_branch_type"
 
 // ===== Diff =====
 
@@ -219,11 +221,11 @@ extern "C" fn git2_diff_free(diff : GitDiff) -> Unit = "git2_diff_free"
 
 ///|
 #borrow(diff)
-extern "C" fn git2_diff_is_null(diff : GitDiff) -> Int = "git2_diff_is_null"
+extern "C" fn git2_diff_is_null(diff : GitDiff) -> Int32 = "git2_diff_is_null"
 
 ///|
 #borrow(diff)
-extern "C" fn git2_diff_num_deltas(diff : GitDiff) -> Int = "git2_diff_num_deltas"
+extern "C" fn git2_diff_num_deltas(diff : GitDiff) -> Int32 = "git2_diff_num_deltas"
 
 ///|
 #borrow(diff)
@@ -235,19 +237,19 @@ extern "C" fn git2_diff_stats_free(stats : GitDiffStats) -> Unit = "git2_diff_st
 
 ///|
 #borrow(stats)
-extern "C" fn git2_diff_stats_is_null(stats : GitDiffStats) -> Int = "git2_diff_stats_is_null"
+extern "C" fn git2_diff_stats_is_null(stats : GitDiffStats) -> Int32 = "git2_diff_stats_is_null"
 
 ///|
 #borrow(stats)
-extern "C" fn git2_diff_stats_files_changed(stats : GitDiffStats) -> Int = "git2_diff_stats_files_changed"
+extern "C" fn git2_diff_stats_files_changed(stats : GitDiffStats) -> Int32 = "git2_diff_stats_files_changed"
 
 ///|
 #borrow(stats)
-extern "C" fn git2_diff_stats_insertions(stats : GitDiffStats) -> Int = "git2_diff_stats_insertions"
+extern "C" fn git2_diff_stats_insertions(stats : GitDiffStats) -> Int32 = "git2_diff_stats_insertions"
 
 ///|
 #borrow(stats)
-extern "C" fn git2_diff_stats_deletions(stats : GitDiffStats) -> Int = "git2_diff_stats_deletions"
+extern "C" fn git2_diff_stats_deletions(stats : GitDiffStats) -> Int32 = "git2_diff_stats_deletions"
 
 // ===== Status =====
 
@@ -265,15 +267,15 @@ extern "C" fn git2_status_free(iter : GitStatusIterator) -> Unit = "git2_status_
 
 ///|
 #borrow(iter)
-extern "C" fn git2_status_is_null(iter : GitStatusIterator) -> Int = "git2_status_is_null"
+extern "C" fn git2_status_is_null(iter : GitStatusIterator) -> Int32 = "git2_status_is_null"
 
 ///|
 #borrow(iter)
-extern "C" fn git2_status_count(iter : GitStatusIterator) -> Int = "git2_status_count"
+extern "C" fn git2_status_count(iter : GitStatusIterator) -> Int32 = "git2_status_count"
 
 ///|
 #borrow(iter)
-extern "C" fn git2_status_next(iter : GitStatusIterator) -> Int = "git2_status_next"
+extern "C" fn git2_status_next(iter : GitStatusIterator) -> Int32 = "git2_status_next"
 
 ///|
 #borrow(iter)
@@ -281,23 +283,23 @@ extern "C" fn git2_status_advance(iter : GitStatusIterator) -> Unit = "git2_stat
 
 ///|
 #borrow(iter)
-extern "C" fn git2_status_entry_flags(iter : GitStatusIterator) -> Int = "git2_status_entry_flags"
+extern "C" fn git2_status_entry_flags(iter : GitStatusIterator) -> Int32 = "git2_status_entry_flags"
 
 // ===== High-level API =====
 
 // Sort modes for revwalk
 
 ///|
-pub const GIT_SORT_NONE : Int = 0
+pub const GIT_SORT_NONE : Int32 = 0
 
 ///|
-pub const GIT_SORT_TOPOLOGICAL : Int = 1
+pub const GIT_SORT_TOPOLOGICAL : Int32 = 1
 
 ///|
-pub const GIT_SORT_TIME : Int = 2
+pub const GIT_SORT_TIME : Int32 = 2
 
 ///|
-pub const GIT_SORT_REVERSE : Int = 4
+pub const GIT_SORT_REVERSE : Int32 = 4
 
 ///|
 /// ライブラリがロードされているかチェック
@@ -317,7 +319,6 @@ pub fn git_init() -> Bool {
 /// ライブラリのシャットダウン
 pub fn git_shutdown() -> Unit {
   let _ = git2_shutdown()
-
 }
 
 ///|
@@ -336,7 +337,7 @@ pub struct Repository {
 #borrow(path)
 extern "C" fn git2_repository_init(
   path : Bytes,
-  is_bare : Int,
+  is_bare : Int32,
 ) -> GitRepository = "git2_repository_init"
 
 ///|
@@ -346,7 +347,7 @@ pub fn Repository::open(path : String) -> Repository? {
   if git2_repository_is_null(repo) == 1 {
     None
   } else {
-    Some({ handle: repo })
+    Some({ handle: repo, })
   }
 }
 
@@ -357,7 +358,7 @@ pub fn Repository::init(path : String) -> Repository? {
   if git2_repository_is_null(repo) == 1 {
     None
   } else {
-    Some({ handle: repo })
+    Some({ handle: repo, })
   }
 }
 
@@ -414,7 +415,7 @@ pub struct CommitInfo {
 
 ///|
 pub fn CommitInfo::short_id(self : CommitInfo) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   let len = if self.id.length() < 7 { self.id.length() } else { 7 }
   for i = 0; i < len; i = i + 1 {
     buf.write_char(self.id.code_unit_at(i).to_int().unsafe_to_char())
@@ -472,7 +473,7 @@ pub fn Repository::branches(
     } else {
       Remote
     }
-    branches.push({ name, branch_type })
+    branches.push({ name, branch_type, })
   }
   git2_branch_iterator_free(iter)
   branches
@@ -483,9 +484,9 @@ pub fn Repository::branches(
 ///|
 /// 差分統計
 pub struct DiffStats {
-  files_changed : Int
-  insertions : Int
-  deletions : Int
+  files_changed : Int32
+  insertions : Int32
+  deletions : Int32
 }
 
 ///|
@@ -517,7 +518,7 @@ pub fn Repository::diff_stats(self : Repository) -> DiffStats? {
 
 ///|
 /// ワーキングツリーの変更ファイル数を取得
-pub fn Repository::diff_count(self : Repository) -> Int {
+pub fn Repository::diff_count(self : Repository) -> Int32 {
   let diff = git2_diff_index_to_workdir(self.handle)
   if git2_diff_is_null(diff) == 1 {
     return 0
@@ -532,34 +533,34 @@ pub fn Repository::diff_count(self : Repository) -> Int {
 // Status flags (from libgit2)
 
 ///|
-pub const GIT_STATUS_CURRENT : Int = 0
+pub const GIT_STATUS_CURRENT : Int32 = 0
 
 ///|
-pub const GIT_STATUS_INDEX_NEW : Int = 1
+pub const GIT_STATUS_INDEX_NEW : Int32 = 1
 
 ///|
-pub const GIT_STATUS_INDEX_MODIFIED : Int = 2
+pub const GIT_STATUS_INDEX_MODIFIED : Int32 = 2
 
 ///|
-pub const GIT_STATUS_INDEX_DELETED : Int = 4
+pub const GIT_STATUS_INDEX_DELETED : Int32 = 4
 
 ///|
-pub const GIT_STATUS_WT_NEW : Int = 128
+pub const GIT_STATUS_WT_NEW : Int32 = 128
 
 ///|
-pub const GIT_STATUS_WT_MODIFIED : Int = 256
+pub const GIT_STATUS_WT_MODIFIED : Int32 = 256
 
 ///|
-pub const GIT_STATUS_WT_DELETED : Int = 512
+pub const GIT_STATUS_WT_DELETED : Int32 = 512
 
 ///|
 /// ステータスフラグ
 pub struct StatusFlags {
-  flags : Int
+  flags : Int32
 }
 
 ///|
-pub fn StatusFlags::new(flags : Int) -> StatusFlags {
+pub fn StatusFlags::new(flags : Int32) -> StatusFlags {
   { flags, }
 }
 
@@ -609,7 +610,7 @@ pub fn StatusFlags::to_string(self : StatusFlags) -> String {
 
 ///|
 /// ワーキングツリーのステータス（変更ファイル数）
-pub fn Repository::status_count(self : Repository) -> Int {
+pub fn Repository::status_count(self : Repository) -> Int32 {
   let iter = git2_status_new(self.handle)
   if git2_status_is_null(iter) == 1 {
     return 0
@@ -652,23 +653,23 @@ extern "C" fn git2_tree_free(tree : GitTree) -> Unit = "git2_tree_free"
 
 ///|
 #borrow(tree)
-extern "C" fn git2_tree_is_null(tree : GitTree) -> Int = "git2_tree_is_null"
+extern "C" fn git2_tree_is_null(tree : GitTree) -> Int32 = "git2_tree_is_null"
 
 ///|
 #borrow(tree)
-extern "C" fn git2_tree_entrycount(tree : GitTree) -> Int = "git2_tree_entrycount"
+extern "C" fn git2_tree_entrycount(tree : GitTree) -> Int32 = "git2_tree_entrycount"
 
 ///|
 #borrow(tree)
-extern "C" fn git2_tree_entry_name_at(tree : GitTree, idx : Int) -> Bytes = "git2_tree_entry_name_at"
+extern "C" fn git2_tree_entry_name_at(tree : GitTree, idx : Int32) -> Bytes = "git2_tree_entry_name_at"
 
 ///|
 #borrow(tree)
-extern "C" fn git2_tree_entry_type_at(tree : GitTree, idx : Int) -> Int = "git2_tree_entry_type_at"
+extern "C" fn git2_tree_entry_type_at(tree : GitTree, idx : Int32) -> Int32 = "git2_tree_entry_type_at"
 
 ///|
 #borrow(tree)
-extern "C" fn git2_tree_entry_id_at(tree : GitTree, idx : Int) -> Bytes = "git2_tree_entry_id_at"
+extern "C" fn git2_tree_entry_id_at(tree : GitTree, idx : Int32) -> Bytes = "git2_tree_entry_id_at"
 
 ///|
 /// オブジェクトタイプ
@@ -707,7 +708,7 @@ pub struct Tree {
 }
 
 ///|
-pub fn Tree::entry_count(self : Tree) -> Int {
+pub fn Tree::entry_count(self : Tree) -> Int32 {
   git2_tree_entrycount(self.handle)
 }
 
@@ -727,7 +728,7 @@ pub fn Tree::entries(self : Tree) -> Array[TreeEntry] {
       4 => Tag
       _ => Unknown
     }
-    result.push({ name, id, object_type })
+    result.push({ name, id, object_type, })
   }
   result
 }
@@ -744,7 +745,7 @@ fn get_tree_from_commit(commit : GitCommit) -> Tree? {
   if git2_tree_is_null(tree) == 1 {
     None
   } else {
-    Some({ handle: tree })
+    Some({ handle: tree, })
   }
 }
 
@@ -764,19 +765,19 @@ extern "C" fn git2_tag_list_free(list : GitTagList) -> Unit = "git2_tag_list_fre
 
 ///|
 #borrow(list)
-extern "C" fn git2_tag_list_is_null(list : GitTagList) -> Int = "git2_tag_list_is_null"
+extern "C" fn git2_tag_list_is_null(list : GitTagList) -> Int32 = "git2_tag_list_is_null"
 
 ///|
 #borrow(list)
-extern "C" fn git2_tag_list_count(list : GitTagList) -> Int = "git2_tag_list_count"
+extern "C" fn git2_tag_list_count(list : GitTagList) -> Int32 = "git2_tag_list_count"
 
 ///|
 #borrow(list)
-extern "C" fn git2_tag_list_name_at(list : GitTagList, idx : Int) -> Bytes = "git2_tag_list_name_at"
+extern "C" fn git2_tag_list_name_at(list : GitTagList, idx : Int32) -> Bytes = "git2_tag_list_name_at"
 
 ///|
 #borrow(repo)
-extern "C" fn git2_tag_count(repo : GitRepository) -> Int = "git2_tag_count"
+extern "C" fn git2_tag_count(repo : GitRepository) -> Int32 = "git2_tag_count"
 
 ///|
 /// タグ一覧を取得
@@ -797,7 +798,7 @@ pub fn Repository::tags(self : Repository) -> Array[String] {
 
 ///|
 /// タグ数を取得
-pub fn Repository::tag_count(self : Repository) -> Int {
+pub fn Repository::tag_count(self : Repository) -> Int32 {
   git2_tag_count(self.handle)
 }
 
@@ -821,17 +822,17 @@ extern "C" fn git2_remote_list_free(list : GitRemoteList) -> Unit = "git2_remote
 
 ///|
 #borrow(list)
-extern "C" fn git2_remote_list_is_null(list : GitRemoteList) -> Int = "git2_remote_list_is_null"
+extern "C" fn git2_remote_list_is_null(list : GitRemoteList) -> Int32 = "git2_remote_list_is_null"
 
 ///|
 #borrow(list)
-extern "C" fn git2_remote_list_count(list : GitRemoteList) -> Int = "git2_remote_list_count"
+extern "C" fn git2_remote_list_count(list : GitRemoteList) -> Int32 = "git2_remote_list_count"
 
 ///|
 #borrow(list)
 extern "C" fn git2_remote_list_name_at(
   list : GitRemoteList,
-  idx : Int,
+  idx : Int32,
 ) -> Bytes = "git2_remote_list_name_at"
 
 ///|
@@ -847,7 +848,7 @@ extern "C" fn git2_remote_free(remote : GitRemote) -> Unit = "git2_remote_free"
 
 ///|
 #borrow(remote)
-extern "C" fn git2_remote_is_null(remote : GitRemote) -> Int = "git2_remote_is_null"
+extern "C" fn git2_remote_is_null(remote : GitRemote) -> Int32 = "git2_remote_is_null"
 
 ///|
 #borrow(remote)
@@ -971,7 +972,10 @@ pub fn Repository::head_tree(self : Repository) -> Tree? {
 
 ///|
 /// コミット履歴を取得（最新からn件）
-pub fn Repository::log(self : Repository, max_count : Int) -> Array[CommitInfo] {
+pub fn Repository::log(
+  self : Repository,
+  max_count : Int32,
+) -> Array[CommitInfo] {
   let commits : Array[CommitInfo] = []
   let walk = git2_revwalk_new(self.handle)
   if git2_revwalk_is_null(walk) == 1 {
@@ -1028,7 +1032,7 @@ extern "C" fn git2_blob_free(blob : GitBlob) -> Unit = "git2_blob_free"
 
 ///|
 #borrow(blob)
-extern "C" fn git2_blob_is_null(blob : GitBlob) -> Int = "git2_blob_is_null"
+extern "C" fn git2_blob_is_null(blob : GitBlob) -> Int32 = "git2_blob_is_null"
 
 ///|
 #borrow(blob)
@@ -1036,7 +1040,7 @@ extern "C" fn git2_blob_rawsize(blob : GitBlob) -> Int64 = "git2_blob_rawsize"
 
 ///|
 #borrow(blob)
-extern "C" fn git2_blob_is_binary(blob : GitBlob) -> Int = "git2_blob_is_binary"
+extern "C" fn git2_blob_is_binary(blob : GitBlob) -> Int32 = "git2_blob_is_binary"
 
 ///|
 #borrow(blob)
@@ -1055,7 +1059,7 @@ pub fn Repository::blob(self : Repository, oid : String) -> Blob? {
   if git2_blob_is_null(blob) == 1 {
     None
   } else {
-    Some({ handle: blob })
+    Some({ handle: blob, })
   }
 }
 
@@ -1105,19 +1109,19 @@ extern "C" fn git2_index_free(index : GitIndex) -> Unit = "git2_index_free"
 
 ///|
 #borrow(index)
-extern "C" fn git2_index_is_null(index : GitIndex) -> Int = "git2_index_is_null"
+extern "C" fn git2_index_is_null(index : GitIndex) -> Int32 = "git2_index_is_null"
 
 ///|
 #borrow(index, path)
-extern "C" fn git2_index_add_bypath(index : GitIndex, path : Bytes) -> Int = "git2_index_add_bypath"
+extern "C" fn git2_index_add_bypath(index : GitIndex, path : Bytes) -> Int32 = "git2_index_add_bypath"
 
 ///|
 #borrow(index, path)
-extern "C" fn git2_index_remove_bypath(index : GitIndex, path : Bytes) -> Int = "git2_index_remove_bypath"
+extern "C" fn git2_index_remove_bypath(index : GitIndex, path : Bytes) -> Int32 = "git2_index_remove_bypath"
 
 ///|
 #borrow(index)
-extern "C" fn git2_index_write(index : GitIndex) -> Int = "git2_index_write"
+extern "C" fn git2_index_write(index : GitIndex) -> Int32 = "git2_index_write"
 
 ///|
 #borrow(index)
@@ -1125,11 +1129,11 @@ extern "C" fn git2_index_write_tree(index : GitIndex) -> Bytes = "git2_index_wri
 
 ///|
 #borrow(index)
-extern "C" fn git2_index_entrycount(index : GitIndex) -> Int = "git2_index_entrycount"
+extern "C" fn git2_index_entrycount(index : GitIndex) -> Int32 = "git2_index_entrycount"
 
 ///|
 #borrow(index)
-extern "C" fn git2_index_read(index : GitIndex) -> Int = "git2_index_read"
+extern "C" fn git2_index_read(index : GitIndex) -> Int32 = "git2_index_read"
 
 ///|
 /// インデックス（ステージングエリア）
@@ -1144,7 +1148,7 @@ pub fn Repository::index(self : Repository) -> Index? {
   if git2_index_is_null(idx) == 1 {
     None
   } else {
-    Some({ handle: idx })
+    Some({ handle: idx, })
   }
 }
 
@@ -1179,7 +1183,7 @@ pub fn Index::write_tree(self : Index) -> String? {
 
 ///|
 /// ステージされたエントリ数
-pub fn Index::entry_count(self : Index) -> Int {
+pub fn Index::entry_count(self : Index) -> Int32 {
   git2_index_entrycount(self.handle)
 }
 
@@ -1215,7 +1219,7 @@ extern "C" fn git2_signature_free(sig : GitSignature) -> Unit = "git2_signature_
 
 ///|
 #borrow(sig)
-extern "C" fn git2_signature_is_null(sig : GitSignature) -> Int = "git2_signature_is_null"
+extern "C" fn git2_signature_is_null(sig : GitSignature) -> Int32 = "git2_signature_is_null"
 
 ///|
 #borrow(sig)
@@ -1238,7 +1242,7 @@ pub fn Signature::now(name : String, email : String) -> Signature? {
   if git2_signature_is_null(sig) == 1 {
     None
   } else {
-    Some({ handle: sig })
+    Some({ handle: sig, })
   }
 }
 
@@ -1249,7 +1253,7 @@ pub fn Repository::default_signature(self : Repository) -> Signature? {
   if git2_signature_is_null(sig) == 1 {
     None
   } else {
-    Some({ handle: sig })
+    Some({ handle: sig, })
   }
 }
 
@@ -1344,7 +1348,7 @@ pub fn Repository::commit_simple(
 
 ///|
 #borrow(repo)
-extern "C" fn git2_checkout_head(repo : GitRepository, force : Int) -> Int = "git2_checkout_head"
+extern "C" fn git2_checkout_head(repo : GitRepository, force : Int32) -> Int32 = "git2_checkout_head"
 
 ///|
 /// HEAD にチェックアウト
@@ -1367,8 +1371,8 @@ pub(all) enum ResetType {
 extern "C" fn git2_reset(
   repo : GitRepository,
   commit_oid : Bytes,
-  reset_type : Int,
-) -> Int = "git2_reset"
+  reset_type : Int32,
+) -> Int32 = "git2_reset"
 
 ///|
 /// 指定したコミットにリセット
