@@ -52,7 +52,7 @@ Add to your `moon.mod.json`:
 ```moonbit
 fn main {
   // Initialize libgit2
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     println("Failed to load libgit2")
     return
   }

@@ -2,27 +2,27 @@
 package "mizchi/libgit2"
 
 // Values
-pub const GIT_SORT_NONE : Int = 0
+pub const GIT_SORT_NONE : Int32 = 0
 
-pub const GIT_SORT_REVERSE : Int = 4
+pub const GIT_SORT_REVERSE : Int32 = 4
 
-pub const GIT_SORT_TIME : Int = 2
+pub const GIT_SORT_TIME : Int32 = 2
 
-pub const GIT_SORT_TOPOLOGICAL : Int = 1
+pub const GIT_SORT_TOPOLOGICAL : Int32 = 1
 
-pub const GIT_STATUS_CURRENT : Int = 0
+pub const GIT_STATUS_CURRENT : Int32 = 0
 
-pub const GIT_STATUS_INDEX_DELETED : Int = 4
+pub const GIT_STATUS_INDEX_DELETED : Int32 = 4
 
-pub const GIT_STATUS_INDEX_MODIFIED : Int = 2
+pub const GIT_STATUS_INDEX_MODIFIED : Int32 = 2
 
-pub const GIT_STATUS_INDEX_NEW : Int = 1
+pub const GIT_STATUS_INDEX_NEW : Int32 = 1
 
-pub const GIT_STATUS_WT_DELETED : Int = 512
+pub const GIT_STATUS_WT_DELETED : Int32 = 512
 
-pub const GIT_STATUS_WT_MODIFIED : Int = 256
+pub const GIT_STATUS_WT_MODIFIED : Int32 = 256
 
-pub const GIT_STATUS_WT_NEW : Int = 128
+pub const GIT_STATUS_WT_NEW : Int32 = 128
 
 pub fn git_init() -> Bool
 
@@ -69,9 +69,9 @@ pub fn CommitInfo::short_id(Self) -> String
 pub fn CommitInfo::to_string(Self) -> String
 
 pub struct DiffStats {
-  files_changed : Int
-  insertions : Int
-  deletions : Int
+  files_changed : Int32
+  insertions : Int32
+  deletions : Int32
 }
 pub fn DiffStats::to_string(Self) -> String
 
@@ -90,7 +90,7 @@ pub struct Index {
 }
 pub fn Index::add(Self, String) -> Bool
 pub fn Index::close(Self) -> Unit
-pub fn Index::entry_count(Self) -> Int
+pub fn Index::entry_count(Self) -> Int32
 pub fn Index::reload(Self) -> Bool
 pub fn Index::remove(Self, String) -> Bool
 pub fn Index::write(Self) -> Bool
@@ -122,23 +122,23 @@ pub fn Repository::commit(Self, String, Signature, Signature, String) -> String?
 pub fn Repository::commit_simple(Self, String) -> String?
 pub fn Repository::config_get(Self, String) -> String?
 pub fn Repository::default_signature(Self) -> Signature?
-pub fn Repository::diff_count(Self) -> Int
+pub fn Repository::diff_count(Self) -> Int32
 pub fn Repository::diff_stats(Self) -> DiffStats?
 pub fn Repository::head_id(Self) -> String?
 pub fn Repository::head_name(Self) -> String?
 pub fn Repository::head_tree(Self) -> Tree?
 pub fn Repository::index(Self) -> Index?
 pub fn Repository::init(String) -> Self?
-pub fn Repository::log(Self, Int) -> Array[CommitInfo]
+pub fn Repository::log(Self, Int32) -> Array[CommitInfo]
 pub fn Repository::open(String) -> Self?
 pub fn Repository::path(Self) -> String
 pub fn Repository::remote(Self, String) -> RemoteInfo?
 pub fn Repository::remote_names(Self) -> Array[String]
 pub fn Repository::remotes(Self) -> Array[RemoteInfo]
 pub fn Repository::reset(Self, String, ResetType) -> Bool
-pub fn Repository::status_count(Self) -> Int
+pub fn Repository::status_count(Self) -> Int32
 pub fn Repository::status_flags(Self) -> Array[StatusFlags]
-pub fn Repository::tag_count(Self) -> Int
+pub fn Repository::tag_count(Self) -> Int32
 pub fn Repository::tags(Self) -> Array[String]
 
 pub(all) enum ResetType {
@@ -156,13 +156,13 @@ pub fn Signature::name(Self) -> String
 pub fn Signature::now(String, String) -> Self?
 
 pub struct StatusFlags {
-  flags : Int
+  flags : Int32
 }
 pub fn StatusFlags::is_deleted(Self) -> Bool
 pub fn StatusFlags::is_modified(Self) -> Bool
 pub fn StatusFlags::is_new(Self) -> Bool
 pub fn StatusFlags::is_staged(Self) -> Bool
-pub fn StatusFlags::new(Int) -> Self
+pub fn StatusFlags::new(Int32) -> Self
 pub fn StatusFlags::to_string(Self) -> String
 
 pub struct Tree {
@@ -170,7 +170,7 @@ pub struct Tree {
 }
 pub fn Tree::close(Self) -> Unit
 pub fn Tree::entries(Self) -> Array[TreeEntry]
-pub fn Tree::entry_count(Self) -> Int
+pub fn Tree::entry_count(Self) -> Int32
 
 pub struct TreeEntry {
   name : String
@@ -182,4 +182,3 @@ pub fn TreeEntry::to_string(Self) -> String
 // Type aliases
 
 // Traits
-

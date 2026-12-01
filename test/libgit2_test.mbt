@@ -1,7 +1,7 @@
 ///|
 test "git2_init_shutdown" {
   // git_init returns true if successful
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return // Skip if library not available
   }
   assert_true(@libgit2.is_loaded())
@@ -10,6 +10,9 @@ test "git2_init_shutdown" {
 
 ///|
 test "repository_open" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       assert_true(repo.path().length() > 0)
@@ -22,6 +25,9 @@ test "repository_open" {
 
 ///|
 test "repository_head" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // HEAD exists
@@ -38,6 +44,9 @@ test "repository_head" {
 
 ///|
 test "repository_head_id" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.head_id() {
@@ -55,6 +64,9 @@ test "repository_head_id" {
 
 ///|
 test "repository_log" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let commits = repo.log(5)
@@ -75,6 +87,9 @@ test "repository_log" {
 
 ///|
 test "repository_branches" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let branches = repo.branches(false) // local only
@@ -91,6 +106,9 @@ test "repository_branches" {
 
 ///|
 test "repository_status_count" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // status_count should return a non-negative number
@@ -105,6 +123,9 @@ test "repository_status_count" {
 
 ///|
 test "repository_diff_count" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // diff_count should return a non-negative number
@@ -119,6 +140,9 @@ test "repository_diff_count" {
 
 ///|
 test "repository_diff_stats" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.diff_stats() {
@@ -139,6 +163,9 @@ test "repository_diff_stats" {
 
 ///|
 test "commit_info_fields" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let commits = repo.log(1)
@@ -163,6 +190,9 @@ test "commit_info_fields" {
 
 ///|
 test "branch_info_to_string" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       let branches = repo.branches(false)
@@ -182,6 +212,9 @@ test "branch_info_to_string" {
 
 ///|
 test "diff_stats_to_string" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       match repo.diff_stats() {
@@ -203,6 +236,9 @@ test "diff_stats_to_string" {
 
 ///|
 test "repository_tags" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // tags() should return an array (may be empty)
@@ -219,6 +255,9 @@ test "repository_tags" {
 
 ///|
 test "repository_remote_names" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // remote_names() should return an array (may be empty)
@@ -233,6 +272,9 @@ test "repository_remote_names" {
 
 ///|
 test "repository_remotes" {
+  if !@libgit2.git_init() {
+    return
+  }
   match @libgit2.Repository::open(".") {
     Some(repo) => {
       // remotes() should return RemoteInfo array
@@ -252,7 +294,10 @@ test "repository_remotes" {
 
 ///|
 test "repository_config_get" {
-  // if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
+    return
+  }
+  // if !@libgit2.git_init() {
   //   return // Skip if library not available
   // }
   match @libgit2.Repository::open(".") {
@@ -281,7 +326,7 @@ test "repository_config_get" {
 
 ///|
 test "repository_head_tree" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return // Skip if library not available
   }
   match @libgit2.Repository::open(".") {
@@ -308,7 +353,7 @@ test "repository_head_tree" {
 
 ///|
 test "tree_entry_types" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return // Skip if library not available
   }
   match @libgit2.Repository::open(".") {
@@ -341,7 +386,7 @@ test "tree_entry_types" {
 
 ///|
 test "tree_entry_to_string" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return // Skip if library not available
   }
   match @libgit2.Repository::open(".") {
@@ -374,7 +419,7 @@ test "tree_entry_to_string" {
 
 ///|
 test "remote_info_to_string" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return // Skip if library not available
   }
   match @libgit2.Repository::open(".") {
@@ -397,7 +442,7 @@ test "remote_info_to_string" {
 
 ///|
 test "repository_init" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   // Create tmp directory if needed (will fail silently if exists)
@@ -425,7 +470,7 @@ test "repository_init" {
 
 ///|
 test "blob_api" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Repository::open(".") {
@@ -467,7 +512,7 @@ test "blob_api" {
 
 ///|
 test "index_api" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Repository::open(".") {
@@ -491,7 +536,7 @@ test "index_api" {
 
 ///|
 test "signature_now" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Signature::now("Test User", "test@example.com") {
@@ -507,7 +552,7 @@ test "signature_now" {
 
 ///|
 test "default_signature" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Repository::open(".") {
@@ -530,7 +575,7 @@ test "default_signature" {
 
 ///|
 test "index_write_tree" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Repository::open(".") {
@@ -555,7 +600,7 @@ test "index_write_tree" {
 
 ///|
 test "checkout_head" {
-  if not(@libgit2.git_init()) {
+  if !@libgit2.git_init() {
     return
   }
   match @libgit2.Repository::open(".") {

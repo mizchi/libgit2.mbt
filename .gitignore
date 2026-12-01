@@ -1,6 +1,7 @@
 .mooncakes
 # MoonBit
 target/
+/_build/
 # *.mbti
 
 # Editor

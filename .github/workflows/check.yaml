@@ -3,39 +3,34 @@ name: check
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
 
 jobs:
   check:
-    runs-on: ubuntu-latest    
-    continue-on-error: false
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - name: Setup Moon
-        uses: illusory0x0/setup-moonbit@v0.1.0
-        with:
-          version: stable
-      - name: libgit2
-        run: sudo apt install libgit2-dev
-      - name: moon version
+      - name: Install MoonBit
         run: |
-          moon version --all
-      - name: install module dependencies
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Install libgit2
         run: |
-          moon update
-          moon install
-      - name: moon check
-        run: moon check --deny-warn
-      - name: moon info
+          sudo apt-get update
+          sudo apt-get install -y libgit2-dev
+      - run: moon check --target native --deny-warn
+      - run: moon build --target native --release
+      - name: Verify generated interface
         run: |
           moon info --target native
           git diff --exit-code
-      - name: moon test
+      - name: Test with a named local branch
         run: |
+          git switch -c smoke-test
           moon test --target native
-        env:
-          NODE_OPTIONS: "--experimental-wasm-modules --no-warnings=ExperimentalWarnings"
+      - name: Exercise the native example
+        run: |
+          moon run --target native examples/basic | tee "$RUNNER_TEMP/libgit2-example.log"
+          grep -q '^Repository opened:' "$RUNNER_TEMP/libgit2-example.log"
+          grep -q '^HEAD: refs/heads/smoke-test$' "$RUNNER_TEMP/libgit2-example.log"

@@ -4,7 +4,7 @@ fn main {
   println("=== libgit2 Demo (dlopen) ===")
 
   // ライブラリを初期化（dlopen でロード）
-  if not(@git.git_init()) {
+  if !@git.git_init() {
     println("Failed to load libgit2 library")
     println("Make sure libgit2 is installed:")
     println("  macOS: brew install libgit2")
@@ -124,7 +124,7 @@ fn main {
                         3
                       }
                       for i = 0; i < line_limit; i = i + 1 {
-                        println("    \{lines[i].to_string()}")
+                        println("    \{lines[i]}")
                       }
                       blob.close()
                     }
@@ -167,8 +167,8 @@ fn main {
 }
 
 ///|
-fn take_first_n(s : String, n : Int) -> String {
-  let buf = StringBuilder::new()
+fn take_first_n(s : String, n : Int32) -> String {
+  let buf = StringBuilder()
   let len = if s.length() < n { s.length() } else { n }
   for i = 0; i < len; i = i + 1 {
     buf.write_char(s.code_unit_at(i).to_int().unsafe_to_char())
